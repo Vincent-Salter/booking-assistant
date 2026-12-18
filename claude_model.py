@@ -1,7 +1,8 @@
 """Claude, through the API, in place of the local model.   python check.py --claude   python chat.py --claude
 
-WHY THIS EXISTS. Two jobs. First, a yardstick: run the same test on a frontier model, so your tuned model's score means
-something. Second, a teacher: draft_conversations.py uses it to draft training examples, which you then check by hand.
+WHY THIS EXISTS. A yardstick: run the same test on a frontier model, so your tuned model's score means something.
+It is never used to write training data: Anthropic's Usage Policy forbids training a model on Claude's outputs without
+permission, so draft_conversations.py uses the open model instead.
 
 It behaves exactly like Model in assistant.py: it is given the conversation and returns text, with any tool requests
 written as <tool_call> blocks. So the harness, the rules and the diary are the same for both, and the comparison is fair.

@@ -11,3 +11,6 @@ fused/
 __pycache__/
 .DS_Store
 clinic_server/data/
+results/deploy-log.txt
+results/export-untuned-log.txt
+demo-diary/
