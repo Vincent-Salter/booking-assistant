@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Booking assistant demo: a fine-tuned open-weight model</title>
-  <meta name="description" content="A chat booking assistant for a made-up clinic, built on an open-weight model that is tuned and served on its own small server. Try it, and see what the model asks for and what the code allows.">
+  <title>Booking assistant demo: a self-hosted open-weight model</title>
+  <meta name="description" content="A chat booking assistant for a made-up clinic, built on an open-weight model served from its own small server. Try it, and see what the model asks for and what the code allows.">
   <!-- Marks the page as running JavaScript before it is drawn, so the scroll reveals don't flash. -->
   <script src="js-on.js"></script>
   <link rel="stylesheet" href="style.css">
@@ -13,14 +13,14 @@
   <a class="skip" href="#main">Skip to content</a>
 
   <!--
-    BEFORE THIS GOES LIVE: every yellow TODO on the page needs your own words, links or numbers.
-    Search this file for "todo". Nothing here should claim something you have not done or measured.
+    Nothing here should claim something not done or measured. When the tuned model is live, change the hero and the
+    tuning steps to say so, and add "What I learned" in your own words.
   -->
 
   <header class="nav" id="nav">
     <a class="nav__brand" href="#top">
       <span class="nav__mark" aria-hidden="true">B</span>
-      <span class="nav__name"><mark class="todo">TODO: your name</mark></span>
+      <span class="nav__name">Vincent Salter</span>
     </a>
     <nav class="nav__links" aria-label="Main">
       <span class="nav__pill" aria-hidden="true"></span>
@@ -36,13 +36,12 @@
     <section class="hero" id="top">
       <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero__copy">
-        <p class="eyebrow" data-reveal>Open-weight model · tuned · self-hosted</p>
-        <h1 data-reveal style="--i:1">I fine-tuned an open-weight model <em>to take bookings.</em></h1>
+        <p class="eyebrow" data-reveal>Open-weight model · self-hosted · tuning in progress</p>
+        <h1 data-reveal style="--i:1">An open-weight model <em>that takes bookings.</em></h1>
         <p class="lede" data-reveal style="--i:2">
           Talk to it below. It books into a real diary for Hollin Skin Clinic, a clinic made up for this demo.
           The model runs on a small server of its own, not through an AI company's API.
         </p>
-        <p class="todo-note" data-reveal style="--i:2"><mark class="todo">TODO: check every sentence above is true for what you did, and change any that isn't.</mark></p>
         <div class="hero__actions" data-reveal style="--i:3">
           <a class="btn" href="#demo">Try the demo <span class="btn__arrow" aria-hidden="true">→</span></a>
           <a class="btn btn--ghost" href="#how">How it works</a>
@@ -71,7 +70,7 @@
             </label>
           </div>
 
-          <p class="chat__fake" id="fake-banner" hidden>FAKE MODEL: a scripted stand-in for working on this page. It is not the tuned model.</p>
+          <p class="chat__fake" id="fake-banner" hidden>FAKE MODEL: a scripted stand-in for working on this page. It is not the real model.</p>
 
           <ol class="chat__log" id="log" aria-live="polite" aria-label="Conversation">
             <li class="msg msg--bot">Hello. I'm the booking assistant for Hollin Skin Clinic. Which treatment would you like, and when?</li>
@@ -172,39 +171,33 @@
     <!-- ============================================================ HOW I TUNED IT (draft: the user's words go here) -->
     <section class="section" id="tuning" aria-labelledby="tuning-title">
       <div class="section__head" data-reveal>
-        <p class="eyebrow">How I tuned it</p>
-        <h2 id="tuning-title">From a downloaded model <em>to this one</em></h2>
+        <p class="eyebrow">How I'm tuning it</p>
+        <h2 id="tuning-title">From a downloaded model <em>to a tuned one</em></h2>
       </div>
-
-      <p class="todo-note" data-reveal><mark class="todo">TODO: this whole section is a draft of the steps. Rewrite it in your own words, keep only what you actually did, and fill in the sizes and counts.</mark></p>
 
       <ol class="steps steps--tall">
         <li data-reveal>
           <h3>Choose and check the model</h3>
-          <p>Qwen3 <mark class="todo">TODO: 4B or 1.7B</mark>, an open-weight model under the Apache 2.0 licence,
+          <p>Qwen3-4B, an open-weight model under the Apache 2.0 licence,
             downloaded from the publisher's own page at a fixed version.</p>
         </li>
         <li data-reveal style="--i:1">
           <h3>Write the test first</h3>
-          <p><mark class="todo">TODO: number</mark> pretend clients, written by me, checked against what the diary really
-            holds, never against what the assistant claims. None of them were used for training.</p>
+          <p>30 pretend clients, each checked against what the diary really holds, never against what the assistant claims.
+            None of them are used for training.</p>
         </li>
         <li data-reveal style="--i:2">
-          <h3>Make the examples</h3>
-          <p><mark class="todo">TODO: number and how they were made</mark>. Every example went through the real booking
-            code and diary, and I read and corrected each one.</p>
+          <h3>Make the examples <span class="tag">in progress</span></h3>
+          <p>Practice conversations drafted by the open model itself through the real booking code and diary, each one
+            read and corrected by hand. No closed model's output is used for training.</p>
         </li>
         <li data-reveal style="--i:3">
-          <h3>Tune, measure, ship</h3>
-          <p>A LoRA adapter trained on a 16 GB MacBook <mark class="todo">TODO: settings and time</mark>, merged,
-            compressed to GGUF and served with llama.cpp on a 4-CPU server. The same test was run again on the served copy.</p>
+          <h3>Tune, measure, ship <span class="tag">next</span></h3>
+          <p>A LoRA adapter trained on a 16 GB MacBook, merged, compressed to GGUF and served with llama.cpp on this
+            4-CPU server, then the same test run again on the served copy. Until then, the demo runs the model as downloaded.</p>
         </li>
       </ol>
 
-      <div class="card card--quiet learned" data-reveal>
-        <p class="tag">What I learned</p>
-        <p><mark class="todo">TODO: two or three things you learned, in your own words. This is what interviewers ask about.</mark></p>
-      </div>
     </section>
 
     <!-- ============================================================ RESULTS (filled from results.json) -->
@@ -241,8 +234,7 @@
   <footer class="footer">
     <span>Hollin Skin Clinic is made up. No real clinic, client or booking is involved.</span>
     <span class="footer__links">
-      <a class="link" href="#"><mark class="todo">TODO: GitHub link</mark></a>
-      <a class="link" href="#"><mark class="todo">TODO: LinkedIn link</mark></a>
+      <a class="link" href="https://github.com/Vincent-Salter">GitHub</a>
     </span>
   </footer>
 

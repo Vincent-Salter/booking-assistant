@@ -1,14 +1,14 @@
 {
-  "_read_me": "Fill these in from check.py output. passed/of: cases passed and total. low/high: the likely range check.py prints, as fractions (0.71 for 71%). seconds_per_reply: a number. cost_per_conversation: text, e.g. \"about £0.002\". Leave a value as null and the page shows 'to be measured'. Never put in a number you have not measured.",
-  "test_cases": null,
-  "measured_on": null,
+  "_read_me": "Fill these in from check.py output. passed/of: cases passed and total. low/high: the likely range check.py prints, as fractions (0.71 for 71%). seconds_per_reply: a number. cost_per_conversation: text, e.g. \"about \u00a30.002\". Leave a value as null and the page shows 'to be measured'. Never put in a number you have not measured.",
+  "test_cases": 30,
+  "measured_on": "18 December 2026",
   "rows": [
     {
-      "model": "Qwen3, as downloaded",
-      "passed": null,
-      "of": null,
-      "low": null,
-      "high": null,
+      "model": "Qwen3-4B, as downloaded (MLX, 4-bit, on a MacBook)",
+      "passed": 21,
+      "of": 30,
+      "low": 0.52,
+      "high": 0.83,
       "seconds_per_reply": null,
       "cost_per_conversation": null
     },
@@ -40,5 +40,5 @@
       "cost_per_conversation": null
     }
   ],
-  "note": null
+  "note": "The likely range is a 95% Wilson interval: with 30 cases, a score can't be pinned down closely. The first row was measured on 18 December 2026; the others appear once tuning is finished and each has been measured."
 }
