@@ -47,6 +47,11 @@ def read_day(text, today):
     if m := re.search(r"\b(\d{4})-(\d\d)-(\d\d)\b", t):                       # 2026-12-24
         d = _safe(*map(int, m.groups()))
         return [d] if d else []
+    # "in 3 weeks", "3 weeks from today", "two days from now", "in 2 weeks' time". This must come BEFORE the "today" rule,
+    # which would otherwise see the word "today" and stop there.
+    if m := (re.search(r"\b(\w+) (day|week)s? from (today|now)\b", t) or re.search(r"\bin (\w+) (day|week)s?\b", t)):
+        n = NUMBERS.get(m[1]) or (int(m[1]) if m[1].isdigit() else None)
+        if n: return [today + timedelta(n * (7 if m[2] == "week" else 1))]
     if "day after tomorrow" in t: return [today + timedelta(2)]
     if re.search(r"\b(tomorrow|tmrw|tomoz)\b", t): return [today + timedelta(1)]
     if re.search(r"\b(today|tonight|this (morning|afternoon|evening))\b", t): return [today]
@@ -72,9 +77,6 @@ def read_day(text, today):
         if "next" in words and NEXT_MEANS_NEXT_WEEK: return [monday + timedelta(7 + weekday)]
         return [first]
 
-    if m := re.search(r"\bin (\w+) (day|week)s?\b", t):                       # in two weeks
-        n = NUMBERS.get(m[1]) or (int(m[1]) if m[1].isdigit() else None)
-        return [today + timedelta(n * (7 if m[2] == "week" else 1))] if n else []
     if "weekend" in t:
         saturday = monday + timedelta(5 + (7 if "next" in words else 0))
         return [d for d in (saturday, saturday + timedelta(1)) if d >= today]
@@ -111,6 +113,6 @@ if __name__ == "__main__":
     today = date(2026, 12, 14)
     print("Pretending today is", pretty(today))
     for phrase in ["tomorrow", "thursday", "next thursday", "thurs", "a week on friday", "tuesday week", "the 24th", "24 december",
-                   "dec 24th", "24/12", "5 jan", "in two weeks", "next week", "this weekend", "soonish", "2026-12-24"]:
+                   "dec 24th", "24/12", "5 jan", "in two weeks", "3 weeks from today", "two weeks from now", "next week", "this weekend", "soonish", "2026-12-24"]:
         found = read_day(phrase, today)
         print(f"  {phrase:18s} {', '.join(pretty(d) for d in found) if found else 'cannot tell, so the assistant must ask'}")
