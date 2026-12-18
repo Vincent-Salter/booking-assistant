@@ -1,0 +1,21 @@
+# Caddy sits in front of the demo: it gets and renews the HTTPS certificate by itself, and passes requests to web.py.
+# setup_server.sh copies this to /etc/caddy/Caddyfile, with DOMAIN replaced by the real name.
+# There is no `log` line on purpose: Caddy then keeps no access log, so visitors' addresses are not written anywhere.
+
+DOMAIN {
+	encode zstd gzip
+	# Nothing the page sends is larger than a few hundred bytes.
+	request_body {
+		max_size 16KB
+	}
+	# web.py only listens on 127.0.0.1, so this is the only way in.
+	reverse_proxy 127.0.0.1:8000
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}
+
+www.DOMAIN {
+	redir https://DOMAIN{uri} permanent
+}

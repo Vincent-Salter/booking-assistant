@@ -17,6 +17,9 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
 const TZ = CONFIG.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
 const SERVICES = new Map(CONFIG.services.map((s) => [s.id, s]));
+// Bookings allowed per hour from one address. 10 suits a real clinic's booking page. The web demo (web.py) raises it,
+// because there every booking reaches this server from the one demo program; web.py applies its own limits per visitor.
+const BOOKINGS_PER_HOUR = Number(process.env.BOOKINGS_PER_HOUR) || 10;
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
@@ -129,7 +132,7 @@ class HttpError extends Error {
 const REF_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I
 function newRef() {
   for (;;) {
-    let ref = 'YA-';
+    let ref = 'HS-';
     for (let i = 0; i < 6; i++) ref += REF_CHARS[crypto.randomInt(REF_CHARS.length)];
     if (!q.refExists.get(ref)) return ref;
   }
@@ -335,7 +338,7 @@ async function handleApi(req, res, url) {
   }
 
   if (route === 'POST /api/bookings') {
-    if (limited(req, 'book', 10, 60 * 60 * 1000)) throw new HttpError(429, 'Too many bookings from this connection. Please try again later or call us.');
+    if (limited(req, 'book', BOOKINGS_PER_HOUR, 60 * 60 * 1000)) throw new HttpError(429, 'Too many bookings from this connection. Please try again later or call us.');
     const booking = createBooking(await readJson(req));
     return json(res, 201, booking);
   }
@@ -365,7 +368,7 @@ async function handleApi(req, res, url) {
       return json(res, 200, { view, today, currency: CONFIG.currency, bookings: rows.map(adminRow) });
     }
 
-    const cancel = /^\/api\/admin\/bookings\/(YA-[A-Z0-9]{6})\/cancel$/.exec(pathname);
+    const cancel = /^\/api\/admin\/bookings\/(HS-[A-Z0-9]{6})\/cancel$/.exec(pathname);
     if (req.method === 'POST' && cancel) {
       const result = q.cancel.run(new Date().toISOString(), cancel[1]);
       if (!result.changes) throw new HttpError(404, 'Booking not found or already cancelled.');

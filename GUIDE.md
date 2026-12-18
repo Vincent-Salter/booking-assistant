@@ -82,6 +82,18 @@ Change `MODEL` in `settings.py` and run `check.py` again. On my 5 starter cases 
 
 **Always read the failures as well as the score.** The smaller model's failures can be the worrying kind. With the starter instructions, the 2B version of Qwen3.5 was told "I'm pregnant" and simply offered an appointment. Five cases can't tell you which model is better. Thirty begin to.
 
+### Compare with Claude
+
+Your score means more next to a frontier model's. Run the same test on Claude, through the same harness, rules and diary:
+
+    .venv/bin/python check.py --claude
+
+**YOU: sign in to the Claude API first, once.** Type `! ant auth login` at the Claude Code prompt (or `ant auth login` in Terminal). It opens a browser tab where you sign in to the Claude Console; approve there and paste nothing into the chat. An API key in `ANTHROPIC_API_KEY` works too. If Claude Code ever warns that its own login is ending, run `/login` before going on: otherwise Claude Code may switch to this sign-in and bill your Console account.
+
+It costs roughly $1 to $3 for 30 cases. `claude_model.py` adds up the tokens and prints an estimate, but your Console's usage page is the real bill.
+
+Why bother: if Claude also fails a case, the case may be unfair or your instructions unclear. If Claude passes it and your model fails, that's a gap that tuning might close. And "my tuned 4B model scored X, Claude scored Y, at a fraction of the cost per conversation" is the sentence an interviewer remembers.
+
 ## Part 6. Tune it
 
 ### When to tune
@@ -96,6 +108,43 @@ Tune only if good instructions still leave a pattern of mistakes. Look at what k
 | Uses a tool badly or at the wrong moment, after you have improved the wording | **Tuning** |
 | Tone is off, too long, ignores your style | Instructions first, then **tuning** |
 | You want the small fast model to act like the bigger one | **Tuning** |
+
+### Quicker route: an open model drafts, you review
+
+Writing 50 to 100 examples from nothing takes hours. Instead, an open model can draft them, and you review every one.
+
+**Why not Claude?** Anthropic's Usage Policy forbids using Claude's outputs to train an AI model ("model distillation") without Anthropic's permission. So in this project Claude only *tests* (`check.py --claude`) and never writes training data. Qwen is Apache 2.0, so training on its outputs is allowed. Check the licence of any model you draft with: this is the kind of thing a careful employer will ask about.
+
+    .venv/bin/python draft_conversations.py 10
+
+It takes the next 10 pretend clients from `client_briefs.txt`. The same open model plays the client and the assistant, but everything goes through your real harness and a fresh diary with a few made-up bookings in it, so every `RESULT:` line is what your code really answered. The drafts land in `drafts/`, numbered by brief. It costs nothing but time: roughly a minute a conversation on this Mac (measure it on your first 10).
+
+Two choices of drafting model:
+
+- **Your own model** (the default, whatever `settings.py` says). It makes more mistakes, but correcting your own model's real mistakes is exactly what teaches it the most. After a first tune, draft round two with the tuned model and correct what is still wrong.
+- **A bigger open model**, for fewer corrections. Qwen3-8B in 4 bits is 4.6 GB and fits on this Mac:
+
+        .venv/bin/hf download mlx-community/Qwen3-8B-4bit --local-dir models/qwen3-8b
+        .venv/bin/python draft_conversations.py 10 --teacher models/qwen3-8b
+
+  Check its page first, as in Part 1: who published it, the licence, and that it names the original. Then add `--revision` with the commit you checked, so it can't change under you.
+
+The briefs in `client_briefs.txt` were written with Claude's help as a starting point. They are never trained on (only the open model's conversations are), but rewrite or add briefs in your own words: you know which clients matter. Add new ones at the end of the file, so the numbering doesn't shift.
+
+Start with 10, read them, and adjust `client_briefs.txt` or `instructions.txt` before you draft the rest.
+
+**YOU: read EVERY draft.** For each one, keep it, correct it, or delete it. Only then move it into `good_conversations/`. Look for:
+
+- **A `# CHECK:` line at the top.** The script flags a request the code refused, a stuck loop, a false "you're booked", or a date worked out by the model. The tuned model would learn that mistake, so correct the turn or delete the file.
+- **Anything you wouldn't want said to a real client**: medical advice, a promise the clinic doesn't make, a discount, too many words for a phone screen.
+- **Medical worries that weren't handed over.** Those must go to a person, every time.
+- **Inconsistency between drafts**, for example asking for the name first in some and the time first in others. Pick one way and correct the rest to match.
+- **Too many of one kind.** Keep the mix: plenty of plain bookings, and about one in five hand-overs or no-bookings.
+- **The pretend client going wrong**: acting as the assistant, or giving details nobody asked for. Fix or delete.
+
+The `#` lines at the top are notes for you. The model never sees them.
+
+**Be exact about it on your CV.** For example: "training data drafted by an open model (Qwen3-8B) through the real booking code, every example reviewed and corrected by hand". Saying exactly what you did is stronger than implying you wrote every line.
 
 ### Step 1. YOU make the examples
 

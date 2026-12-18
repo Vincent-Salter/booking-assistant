@@ -1,0 +1,23 @@
+# The model. llama.cpp's server, on this machine only (127.0.0.1), so nothing outside can reach it directly.
+[Unit]
+Description=llama.cpp server for the booking assistant
+After=network.target
+
+[Service]
+User=booking
+Group=booking
+# -t 4      use all 4 CPUs. Generating text on a CPU is limited by memory speed, and 4 threads use what there is
+# -c 12288  room for 12,288 tokens in total, shared by the slots below. One demo conversation stays well under half
+# -np 2     two "slots", each keeping its own conversation's work ready, so two visitors taking turns don't make
+#           the server start every prompt again from scratch. web.py still sends one request at a time.
+# Memory: a 4B model at 4 bits is about 2.5 GB, and the 12,288 tokens of context about 1.8 GB more. It fits in 8 GB.
+ExecStart=/opt/llama.cpp/build/bin/llama-server -m /srv/models/assistant.gguf --host 127.0.0.1 --port 8080 -t 4 -c 12288 -np 2
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

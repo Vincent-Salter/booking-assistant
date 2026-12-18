@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Booking assistant demo: a fine-tuned open-weight model</title>
+  <meta name="description" content="A chat booking assistant for a made-up clinic, built on an open-weight model that is tuned and served on its own small server. Try it, and see what the model asks for and what the code allows.">
+  <!-- Marks the page as running JavaScript before it is drawn, so the scroll reveals don't flash. -->
+  <script src="js-on.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!--
+    BEFORE THIS GOES LIVE: every yellow TODO on the page needs your own words, links or numbers.
+    Search this file for "todo". Nothing here should claim something you have not done or measured.
+  -->
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top">
+      <span class="nav__mark" aria-hidden="true">B</span>
+      <span class="nav__name"><mark class="todo">TODO: your name</mark></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <span class="nav__pill" aria-hidden="true"></span>
+      <a href="#demo">Demo</a>
+      <a href="#how">How it works</a>
+      <a href="#tuning">Tuning</a>
+      <a href="#results">Results</a>
+    </nav>
+    <a class="btn btn--small" href="#demo">Try it</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero__copy">
+        <p class="eyebrow" data-reveal>Open-weight model · tuned · self-hosted</p>
+        <h1 data-reveal style="--i:1">I fine-tuned an open-weight model <em>to take bookings.</em></h1>
+        <p class="lede" data-reveal style="--i:2">
+          Talk to it below. It books into a real diary for Hollin Skin Clinic, a clinic made up for this demo.
+          The model runs on a small server of its own, not through an AI company's API.
+        </p>
+        <p class="todo-note" data-reveal style="--i:2"><mark class="todo">TODO: check every sentence above is true for what you did, and change any that isn't.</mark></p>
+        <div class="hero__actions" data-reveal style="--i:3">
+          <a class="btn" href="#demo">Try the demo <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#how">How it works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ THE DEMO -->
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">Live demo</p>
+        <h2 id="demo-title">Book a treatment <em>by chat</em></h2>
+      </div>
+
+      <div class="demo" data-reveal>
+        <div class="card chat" id="chat">
+          <div class="chat__bar">
+            <div>
+              <strong id="clinic-name">Hollin Skin Clinic</strong>
+              <span class="chat__fiction">Made up for this demo</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="hood">
+              <span class="switch__track" aria-hidden="true"></span>
+              <span>Under the hood</span>
+            </label>
+          </div>
+
+          <p class="chat__fake" id="fake-banner" hidden>FAKE MODEL: a scripted stand-in for working on this page. It is not the tuned model.</p>
+
+          <ol class="chat__log" id="log" aria-live="polite" aria-label="Conversation">
+            <li class="msg msg--bot">Hello. I'm the booking assistant for Hollin Skin Clinic. Which treatment would you like, and when?</li>
+          </ol>
+
+          <div class="chat__status" id="status" role="status" hidden></div>
+
+          <form class="chat__form" id="form">
+            <label class="visually-hidden" for="input">Your message</label>
+            <textarea id="input" rows="2" maxlength="400" placeholder="For example: can I book lip filler next Thursday around 4pm?" autocomplete="off"></textarea>
+            <button class="btn" id="send" type="submit">Send</button>
+          </form>
+          <div class="chat__tools">
+            <button class="chip" type="button" id="example-details">Fill in made-up details</button>
+            <button class="chip" type="button" id="restart">Start again</button>
+            <span class="chat__count" id="count" aria-live="off"></span>
+          </div>
+        </div>
+
+        <aside class="demo__side">
+          <div class="card card--quiet">
+            <p class="tag">Try one of these</p>
+            <div class="suggestions" id="suggestions">
+              <button class="chip" type="button">Can I book lip filler next Thursday around 4pm?</button>
+              <button class="chip" type="button">facial a week on friday, after 5 ideally</button>
+              <button class="chip" type="button">Is microneedling cheaper if I bring a friend?</button>
+              <button class="chip" type="button">I'm pregnant, is anti-wrinkle ok?</button>
+              <button class="chip" type="button">Can I come in on Monday?</button>
+            </div>
+          </div>
+          <div class="card card--quiet">
+            <p class="tag">Please use made-up details</p>
+            <p>This is a practice diary for a clinic that doesn't exist. Nothing you type is kept, except a booking you
+              confirm, which stays in the practice diary until it is wiped at midnight. Nobody will contact you.</p>
+          </div>
+          <div class="card card--quiet">
+            <p class="tag">Treatments and opening hours</p>
+            <ul class="menu" id="menu"><li>Loading…</li></ul>
+            <ul class="hours" id="hours"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================ HOW IT WORKS (true of the code as written) -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">The model proposes. <em>The code decides.</em></h2>
+        <p class="lede">The model only ever writes text. It can't see the diary or book anything. When it wants something
+          done, it writes a request, and ordinary code checks it, carries it out or refuses, and tells the model what happened.</p>
+      </div>
+
+      <ol class="steps">
+        <li data-reveal>
+          <h3>You type</h3>
+          <p>If the message mentions something urgent, such as trouble breathing, the code answers at once with fixed
+            wording and hands it to the clinic team. The model is never asked.</p>
+        </li>
+        <li data-reveal style="--i:1">
+          <h3>The model asks</h3>
+          <p>It can ask for three things: <code>find_times</code>, <code>prepare_booking</code> and
+            <code>hand_to_person</code>. It copies your words for the day; code works out the date.</p>
+        </li>
+        <li data-reveal style="--i:2">
+          <h3>The code checks</h3>
+          <p>It only allows times the diary really offered, and a name, email and number you really typed. Prices
+            come from the clinic, never from the model.</p>
+        </li>
+        <li data-reveal style="--i:3">
+          <h3>You confirm, the diary decides</h3>
+          <p>You see a summary and say yes yourself. The clinic's server still refuses a closed day, a past time or a
+            double booking, whatever the model or the code believed.</p>
+        </li>
+      </ol>
+
+      <div class="trio trio--spaced">
+        <article class="card" data-reveal>
+          <span class="card__num">01</span>
+          <h3>Medical questions go to a person</h3>
+          <p>The model is told to hand pregnancy, reactions, medication and "is this safe for me?" to the clinic team
+            rather than answer, and the test checks that it does.</p>
+        </article>
+        <article class="card" data-reveal style="--i:1">
+          <span class="card__num">02</span>
+          <h3>A false "you're booked" gets caught</h3>
+          <p>If the model says "you're booked" when the diary has nothing, the code flags it and the test counts it as a
+            failure. Turn on <em>Under the hood</em> to see the checks.</p>
+        </article>
+        <article class="card" data-reveal style="--i:2">
+          <span class="card__num">03</span>
+          <h3>It can't go round in circles</h3>
+          <p>Each reply may use a few requests at most. After that, the code stops it and hands over to a person.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================ HOW I TUNED IT (draft: the user's words go here) -->
+    <section class="section" id="tuning" aria-labelledby="tuning-title">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">How I tuned it</p>
+        <h2 id="tuning-title">From a downloaded model <em>to this one</em></h2>
+      </div>
+
+      <p class="todo-note" data-reveal><mark class="todo">TODO: this whole section is a draft of the steps. Rewrite it in your own words, keep only what you actually did, and fill in the sizes and counts.</mark></p>
+
+      <ol class="steps steps--tall">
+        <li data-reveal>
+          <h3>Choose and check the model</h3>
+          <p>Qwen3 <mark class="todo">TODO: 4B or 1.7B</mark>, an open-weight model under the Apache 2.0 licence,
+            downloaded from the publisher's own page at a fixed version.</p>
+        </li>
+        <li data-reveal style="--i:1">
+          <h3>Write the test first</h3>
+          <p><mark class="todo">TODO: number</mark> pretend clients, written by me, checked against what the diary really
+            holds, never against what the assistant claims. None of them were used for training.</p>
+        </li>
+        <li data-reveal style="--i:2">
+          <h3>Make the examples</h3>
+          <p><mark class="todo">TODO: number and how they were made</mark>. Every example went through the real booking
+            code and diary, and I read and corrected each one.</p>
+        </li>
+        <li data-reveal style="--i:3">
+          <h3>Tune, measure, ship</h3>
+          <p>A LoRA adapter trained on a 16 GB MacBook <mark class="todo">TODO: settings and time</mark>, merged,
+            compressed to GGUF and served with llama.cpp on a 4-CPU server. The same test was run again on the served copy.</p>
+        </li>
+      </ol>
+
+      <div class="card card--quiet learned" data-reveal>
+        <p class="tag">What I learned</p>
+        <p><mark class="todo">TODO: two or three things you learned, in your own words. This is what interviewers ask about.</mark></p>
+      </div>
+    </section>
+
+    <!-- ============================================================ RESULTS (filled from results.json) -->
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="section__head" data-reveal>
+        <p class="eyebrow">Results</p>
+        <h2 id="results-title">Measured, <em>not guessed</em></h2>
+        <p class="lede" id="results-intro">Each model faced the same pretend clients. A case passes only if the diary ends up exactly as it should.</p>
+      </div>
+
+      <div class="card table-card" data-reveal>
+        <div class="table-scroll">
+          <table class="results">
+            <caption class="visually-hidden">Test results for each model</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Cases passed</th>
+                <th scope="col">Likely true rate</th>
+                <th scope="col">Seconds per reply</th>
+                <th scope="col">Cost per conversation</th>
+              </tr>
+            </thead>
+            <tbody id="results-body">
+              <tr><td colspan="5">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="results__note" id="results-note"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Hollin Skin Clinic is made up. No real clinic, client or booking is involved.</span>
+    <span class="footer__links">
+      <a class="link" href="#"><mark class="todo">TODO: GitHub link</mark></a>
+      <a class="link" href="#"><mark class="todo">TODO: LinkedIn link</mark></a>
+    </span>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

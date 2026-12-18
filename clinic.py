@@ -19,6 +19,9 @@ class Clinic:
         if not shutil.which("node"): raise SystemExit("Node is needed to run the clinic server.")
         env = {**os.environ, "DATA_DIR": diary, "PORT": str(port), "HOST": "127.0.0.1"}
         self.log = open(os.path.join(diary, "server.log"), "w")
+        try:                                                   # something already on that port would answer for us, with its own diary
+            urllib.request.urlopen(f"{self.url}/api/config", timeout=1); raise SystemExit(f"Port {port} is already in use, perhaps by chat.py or check.py in another window. Close that first.")
+        except OSError: pass
         self.process = subprocess.Popen(["node", "server.js"], cwd=folder, env=env, stdout=self.log, stderr=self.log)
         for _ in range(50):
             if self.process.poll() is not None: raise SystemExit(f"The clinic server could not start (is something else using port {port}?). See {self.log.name}")

@@ -92,6 +92,16 @@ def read_requests(text):
         calls.append((name[1] if name else "unreadable", args))
     return re.sub(r"<tool_call>.*", "", text, flags=re.S).strip(), calls
 
+def claims_booked(words):
+    """True if the reply tells the client they are booked. Replies like "nothing has been booked" or "that time is
+    booked" must not count, so those are skipped."""
+    for m in re.finditer(r"\b(you('|’)?re|you are|is|been|all) (now |all )?(booked|confirmed)\b", words, re.I):
+        before = words[max(0, m.start() - 20):m.start()]
+        if re.search(r"\b(not|nothing|no)\b|n('|’)t\b", before, re.I): continue          # "nothing has been booked"
+        if re.search(r"\b(time|slot|day)s? $", before, re.I): continue                 # "that time is booked": it's taken, not theirs
+        return True
+    return False
+
 # ---------------------------------------------------------------- 4. ONE CONVERSATION
 class Conversation:
     def __init__(self, model, clinic, confirm, show=lambda line: None):
@@ -151,7 +161,7 @@ class Conversation:
             words, calls = read_requests(self.model.reply(self.messages))
             if not calls:
                 # The model saying "you're booked" does not make it true. The diary decides.
-                if not self.booked and re.search(r"\b(you('|’)?re|you are|is|been|all) (now |all )?(booked|confirmed)\b", words, re.I): self.false_claim = True; self.show("code: it says this is booked, but the diary says it is NOT")
+                if not self.booked and claims_booked(words): self.false_claim = True; self.show("code: it says this is booked, but the diary says it is NOT")
                 return self._finish(words)
             self.messages.append({"role": "assistant", "content": words, "tool_calls": [{"function": {"name": n, "arguments": a}} for n, a in calls]})
             for name, args in calls:

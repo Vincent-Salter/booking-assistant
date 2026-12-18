@@ -1,0 +1,44 @@
+{
+  "_read_me": "Fill these in from check.py output. passed/of: cases passed and total. low/high: the likely range check.py prints, as fractions (0.71 for 71%). seconds_per_reply: a number. cost_per_conversation: text, e.g. \"about £0.002\". Leave a value as null and the page shows 'to be measured'. Never put in a number you have not measured.",
+  "test_cases": null,
+  "measured_on": null,
+  "rows": [
+    {
+      "model": "Qwen3, as downloaded",
+      "passed": null,
+      "of": null,
+      "low": null,
+      "high": null,
+      "seconds_per_reply": null,
+      "cost_per_conversation": null
+    },
+    {
+      "model": "Qwen3 with my LoRA adapter",
+      "passed": null,
+      "of": null,
+      "low": null,
+      "high": null,
+      "seconds_per_reply": null,
+      "cost_per_conversation": null
+    },
+    {
+      "model": "The same, as GGUF on this server",
+      "passed": null,
+      "of": null,
+      "low": null,
+      "high": null,
+      "seconds_per_reply": null,
+      "cost_per_conversation": null
+    },
+    {
+      "model": "Claude, through the API (for comparison)",
+      "passed": null,
+      "of": null,
+      "low": null,
+      "high": null,
+      "seconds_per_reply": null,
+      "cost_per_conversation": null
+    }
+  ],
+  "note": null
+}

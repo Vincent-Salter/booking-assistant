@@ -1,0 +1,24 @@
+# The demo website (web.py), which also starts the made-up clinic's diary server.
+[Unit]
+Description=Booking assistant demo website
+After=network.target llama-server.service
+Wants=llama-server.service
+
+[Service]
+User=booking
+Group=booking
+WorkingDirectory=/srv/booking-assistant
+# /var/lib/booking-demo is made by systemd (StateDirectory below) and is the only place this service may write.
+ExecStart=/usr/bin/python3 /srv/booking-assistant/web.py --llama http://127.0.0.1:8080 --port 8000 --diary /var/lib/booking-demo/diary
+StateDirectory=booking-demo
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
