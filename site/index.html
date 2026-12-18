@@ -19,7 +19,7 @@
 
   <header class="nav" id="nav">
     <a class="nav__brand" href="#top">
-      <span class="nav__mark" aria-hidden="true">B</span>
+      <span class="nav__mark" aria-hidden="true">V</span>
       <span class="nav__name">Vincent Salter</span>
     </a>
     <nav class="nav__links" aria-label="Main">
@@ -59,9 +59,12 @@
       <div class="demo" data-reveal>
         <div class="card chat" id="chat">
           <div class="chat__bar">
-            <div>
-              <strong id="clinic-name">Hollin Skin Clinic</strong>
-              <span class="chat__fiction">Made up for this demo</span>
+            <div class="chat__who">
+              <span class="chat__avatar" aria-hidden="true">✿</span>
+              <div>
+                <strong id="clinic-name">Hollin Skin Clinic</strong>
+                <span class="chat__fiction">Booking assistant · made up for this demo</span>
+              </div>
             </div>
             <label class="switch">
               <input type="checkbox" id="hood">
@@ -73,7 +76,7 @@
           <p class="chat__fake" id="fake-banner" hidden>FAKE MODEL: a scripted stand-in for working on this page. It is not the real model.</p>
 
           <ol class="chat__log" id="log" aria-live="polite" aria-label="Conversation">
-            <li class="msg msg--bot">Hello. I'm the booking assistant for Hollin Skin Clinic. Which treatment would you like, and when?</li>
+            <li class="msg msg--bot">Hello! I'm the booking assistant for Hollin Skin Clinic. Which treatment would you like, and when?</li>
           </ol>
 
           <div class="chat__status" id="status" role="status" hidden></div>

@@ -1,20 +1,27 @@
 /* The look is carried over from the earlier Pivix site; the demo's own parts are at the end. */
 
 :root {
-  --bg: #f6f5f1;
+  --bg: #fdf7f4;
   --surface: #ffffff;
-  --ink: #15171c;
-  --muted: #646a75;
-  --line: rgba(21, 23, 28, 0.09);
-  --accent: #3f57f6;
-  --accent-soft: rgba(63, 87, 246, 0.1);
-  --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ink: #2b1e2a;
+  --muted: #7d6c78;
+  --line: rgba(91, 46, 76, 0.1);
+  --accent: #c13c6f;
+  --accent-2: #f28c6b;
+  --accent-soft: rgba(214, 69, 122, 0.1);
+  --blush: #fdeef2;
+  --peach: #fff1ea;
+  --grad: linear-gradient(135deg, #e0518a 0%, #f28c6b 100%);        /* decoration only: too light for white text */
+  --grad-ink: linear-gradient(135deg, #c13c6f 0%, #bf4a54 100%);    /* behind white text: at least 4.8:1 */
+  --grad-head: linear-gradient(100deg, #c13c6f 0%, #cc5a3c 100%);   /* gradient headline words on cream */
+  --sans: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Iowan Old Style", Georgia, serif;
-  --radius: 24px;
+  --radius: 28px;
   --wrap: 1120px;
   --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
-  --shadow-sm: 0 1px 2px rgba(21, 23, 28, 0.04), 0 8px 24px -12px rgba(21, 23, 28, 0.1);
-  --shadow-lg: 0 2px 4px rgba(21, 23, 28, 0.04), 0 40px 80px -32px rgba(38, 48, 120, 0.32);
+  --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-sm: 0 1px 2px rgba(91, 46, 76, 0.04), 0 10px 28px -14px rgba(160, 60, 110, 0.18);
+  --shadow-lg: 0 2px 4px rgba(91, 46, 76, 0.04), 0 40px 80px -32px rgba(190, 60, 120, 0.35);
 }
 
 * { box-sizing: border-box; }
@@ -287,4 +294,90 @@ mark.todo { background: #ffe066; color: #3d2f00; padding: 1px 6px; border-radius
   .chat__bar, .chat__log, .chat__form, .chat__tools { padding-left: 14px; padding-right: 14px; }
   .msg { max-width: 92%; }
   .chat__count { margin-left: 0; width: 100%; }
+}
+
+
+/* ================================================================ Soft, friendly theme (blush, rose and peach) */
+
+::selection { background: #ffd3e1; }
+h1 em, h2 em { background: var(--grad-head); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.08em; }
+.eyebrow::before { background: var(--grad); }
+
+/* Buttons: rose gradient, a little bounce */
+.btn { box-shadow: 0 10px 24px -12px rgba(43, 30, 42, 0.5); transition: transform 0.4s var(--bounce), box-shadow 0.35s var(--ease), background 0.35s var(--ease); }
+.btn:hover { background: var(--accent); box-shadow: 0 16px 30px -12px rgba(214, 69, 122, 0.55); }
+.chat__form .btn, .confirm .btn:not(.btn--ghost), .nav .btn { background: var(--grad-ink); box-shadow: 0 10px 22px -10px rgba(214, 69, 122, 0.6); }
+.chat__form .btn:hover, .confirm .btn:not(.btn--ghost):hover, .nav .btn:hover { filter: saturate(1.15) brightness(1.03); }
+
+/* Nav */
+.nav__mark { background: var(--grad-ink); box-shadow: 0 6px 14px -6px rgba(214, 69, 122, 0.7); }
+.nav__pill { background: var(--blush); }
+
+/* Background glow: blush, peach and lilac */
+.aurora i { opacity: 0.6; }
+.aurora i:nth-child(1) { background: #ffd0e0; }
+.aurora i:nth-child(2) { background: #ffdcc8; }
+.aurora i:nth-child(3) { background: #ead9ff; }
+
+/* Cards: softer, with a faint warm edge */
+.card { box-shadow: inset 0 0 0 1px var(--line), var(--shadow-sm); }
+.card:hover { box-shadow: inset 0 0 0 1px var(--line), 0 28px 48px -26px rgba(190, 60, 120, 0.32); }
+.card--quiet { background: rgba(255, 255, 255, 0.65); }
+.card__num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--blush); font-size: 1.15rem; }
+
+/* How-it-works steps: numbers in soft circles joined by a dotted line */
+.steps::before { background: none; border-top: 2px dotted #f2c4d3; height: 0; }
+.steps li::before { background: var(--grad-ink); color: #fff; box-shadow: 0 8px 18px -8px rgba(214, 69, 122, 0.65); font-family: var(--sans); font-style: normal; font-weight: 700; font-size: 1.05rem; }
+
+code { background: var(--blush); color: #9b2c58; }
+
+/* ---------- The chat ---------- */
+.chat { box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -30px rgba(190, 60, 120, 0.35); }
+.chat__bar { background: linear-gradient(180deg, var(--peach), #fff); }
+.chat__who { display: flex; align-items: center; gap: 12px; }
+.chat__avatar { position: relative; flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  background: var(--grad); color: #fff; font-size: 1.25rem; box-shadow: 0 8px 18px -8px rgba(214, 69, 122, 0.7); }
+.chat__avatar::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px; border-radius: 50%; background: #3ccf8e; box-shadow: 0 0 0 3px #fff; }
+.chat__log { background:
+  radial-gradient(circle at 12% 8%, rgba(255, 208, 224, 0.35), transparent 40%),
+  radial-gradient(circle at 92% 90%, rgba(255, 220, 200, 0.35), transparent 45%); }
+
+.msg { border-radius: 20px; animation: pop 0.45s var(--bounce) both; }
+.msg--bot { background: var(--blush); color: var(--ink); border-bottom-left-radius: 6px; }
+.msg--you { background: var(--grad-ink); color: #fff; border-bottom-right-radius: 6px; box-shadow: 0 10px 20px -12px rgba(214, 69, 122, 0.7); }
+.msg--note, .msg--hood { animation: none; }
+.msg--hood { background: #f6f1ff; color: #5a3d9a; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+.typing__dots i { background: var(--accent); }
+@keyframes blink { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+.typing { color: var(--muted); }
+
+.confirm { border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 2px #f4b6cb, 0 14px 30px -18px rgba(214, 69, 122, 0.6); animation: pop 0.5s var(--bounce) both; }
+.confirm__title::before { content: "✿ "; color: var(--accent); }
+
+.chat__status.is-booked { background: #e9f9f0; color: #1d6b43; }
+.chat__status.is-booked::before { content: "🎉 "; }
+
+.chat__form textarea { background: var(--peach); border-radius: 20px; }
+.chat__form textarea:focus { border-color: #ef9bb8; box-shadow: 0 0 0 4px var(--accent-soft); }
+
+.chip { background: var(--blush); color: #6e2a4c; transition: background 0.3s var(--ease), transform 0.35s var(--bounce); }
+.chip:hover { background: #ffd9e6; transform: translateY(-2px); }
+.suggestions .chip::before { content: "💬 "; }
+
+.switch input:checked + .switch__track { background: var(--grad-ink); }
+
+.menu li span:last-child { font-weight: 600; }
+.results th { color: var(--accent); }
+.footer { border-top: 2px dotted #f2c4d3; }
+
+/* Little status badges ("in progress", "next") beside step titles */
+.steps h3 .tag { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 3px 9px; border-radius: 999px;
+  background: var(--blush); color: #9b2c58; font-size: 0.68rem; letter-spacing: 0.06em; }
+.card .confirm p:not(.tag) { color: var(--ink); }
+.chat__bar { flex-wrap: wrap; row-gap: 10px; }
+@media (max-width: 560px) {
+  .chat__who { flex: 1 1 100%; }
+  .chat__bar .switch { margin-left: 54px; }
 }

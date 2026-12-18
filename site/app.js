@@ -50,7 +50,10 @@ function showTyping() {
   li.innerHTML = '<span class="typing__dots" aria-hidden="true"><i></i><i></i><i></i></span><span></span>';
   const label = li.lastChild;
   const began = Date.now();
-  const tick = () => { label.textContent = `Thinking… ${Math.round((Date.now() - began) / 1000)}s`; };
+  const tick = () => {
+    const secs = Math.round((Date.now() - began) / 1000);
+    label.textContent = `Thinking… ${secs}s` + (secs >= 8 ? " · it runs on a small server, so replies take about half a minute" : "");
+  };
   tick();
   const timer = setInterval(tick, 1000);
   log.append(li);
