@@ -109,6 +109,15 @@ function setBusy(busy) {
   document.querySelectorAll("#suggestions .chip").forEach((b) => (b.disabled = busy || state.ended));
 }
 
+// "2026-12-22" -> "Tuesday 22 December". Worked out from the numbers, so the visitor's time zone can't shift the day.
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function niceDate(iso) {
+  const [y, m, d] = String(iso).split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  return `${DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]} ${d} ${MONTHS[m - 1]}`;
+}
+
 function showStatus(data) {
   if (typeof data.messages_left === "number") {
     state.messagesLeft = data.messages_left;
@@ -118,7 +127,7 @@ function showStatus(data) {
   statusBox.hidden = true;
   if (data.booked) {
     const b = data.booked;
-    statusBox.textContent = `Booked in the practice diary: ${b.date} at ${b.time}, reference ${b.ref}.`;
+    statusBox.textContent = `Booked in the practice diary: ${niceDate(b.date)} at ${b.time}, reference ${b.ref}.`;
     statusBox.classList.add("is-booked");
     statusBox.hidden = false;
   }
