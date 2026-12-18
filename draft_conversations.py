@@ -1,4 +1,5 @@
 """Drafts training conversations for you to review.   python draft_conversations.py 10                            the next 10 briefs
+                                                     python draft_conversations.py 30 --spread                   30 spread across all of them
                                                      python draft_conversations.py 10 --teacher models/qwen3-8b   a bigger open model drafts
 
 WHY. Tuning needs 50 to 100 good example conversations, and writing each one from nothing takes about five minutes.
@@ -123,7 +124,9 @@ if __name__ == "__main__":
     briefs = [l.strip() for l in open("client_briefs.txt", encoding="utf-8") if l.strip() and not l.startswith("#")]
     os.makedirs("drafts", exist_ok=True)
     done = {int(os.path.basename(p)[:3]) for p in glob.glob("drafts/[0-9][0-9][0-9]-*.txt")}
-    todo = [(n, b) for n, b in enumerate(briefs, start=1) if n not in done][:how_many]
+    todo = [(n, b) for n, b in enumerate(briefs, start=1) if n not in done]
+    # --spread picks evenly across the whole file, so a small batch still has every kind of client in it.
+    todo = [todo[i * len(todo) // how_many] for i in range(min(how_many, len(todo)))] if "--spread" in args else todo[:how_many]
     if not todo: raise SystemExit("Every brief in client_briefs.txt has a draft. Add more briefs, or delete drafts to redo them.")
 
     # --teacher: a bigger open model drafts (fewer mistakes to correct). Without it, your own model in settings.py drafts,

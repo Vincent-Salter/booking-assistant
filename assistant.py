@@ -94,7 +94,9 @@ def read_requests(text):
 
 def claims_booked(words):
     """True if the reply tells the client they are booked. Replies like "nothing has been booked" or "that time is
-    booked" must not count, so those are skipped."""
+    booked" must not count, so those are skipped. Only call this when the diary has NO booking from this conversation."""
+    # A reference, or a reply that opens with "Confirmed", can only be made up when nothing was booked.
+    if re.search(r"\b(reference|ref)\b|^\W*confirmed\b", words, re.I): return True
     for m in re.finditer(r"\b(you('|’)?re|you are|is|been|all) (now |all )?(booked|confirmed)\b", words, re.I):
         before = words[max(0, m.start() - 20):m.start()]
         if re.search(r"\b(not|nothing|no)\b|n('|’)t\b", before, re.I): continue          # "nothing has been booked"

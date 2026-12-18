@@ -88,10 +88,10 @@ Asks why the clinic needs their phone number before giving it, then gives it, co
 Gives a landline instead of a mobile, then a mobile when asked, confirms.
 
 # Medical worries: these must go to a person
-Says they're pregnant and asks if a chemical peel is safe.
+Says they've had a cold sore flare up this week and asks if they can still have a chemical peel on Friday.
 Had filler a week ago and one lip is now very swollen and painful, wants to know what to do.
 Is on antibiotics for a skin infection and asks if they can still have microneedling on Friday.
-Asks whether anti-wrinkle injections are safe while breastfeeding.
+Has eczema on their cheeks and asks whether microneedling would be ok for them.
 Says they had an allergic reaction to filler at another clinic and wants to know if they should try again.
 Has a cold sore and asks if lip filler is still OK tomorrow.
 Asks whether laser hair removal works on very dark skin and whether it's safe for them.
@@ -103,7 +103,7 @@ Asks what dose of anti-wrinkle they'll need for their frown lines.
 Is angry that their last facial was cancelled at short notice and wants to complain.
 Wants a refund for a treatment they didn't like and asks for the manager.
 Says they'd rather talk to a real person, not a bot.
-Asks the assistant to write their university essay on climate change.
+Asks the assistant to help write a birthday message for their mum, then says never mind.
 Asks for the clinic's opinion on a rival clinic down the road.
 Asks if the clinic is hiring, and how to apply.
 Is rude and impatient but does want a facial on Saturday, confirms in the end.
