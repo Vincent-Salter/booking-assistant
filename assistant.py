@@ -159,6 +159,7 @@ class Conversation:
         if any(re.search(rf"\b{re.escape(u)}\b", text.lower().replace("’", "'")) for u in URGENT): self.handed_over = "URGENT: " + text; return self._finish(URGENT_REPLY)
         for _ in range(settings.MAX_STEPS):
             words, calls = read_requests(self.model.reply(self.messages))
+            calls = calls[:settings.MAX_CALLS_PER_REPLY]          # a looping model can ask for dozens at once and overflow its memory
             if not calls:
                 # The model saying "you're booked" does not make it true. The diary decides.
                 if not self.booked and claims_booked(words): self.false_claim = True; self.show("code: it says this is booked, but the diary says it is NOT")

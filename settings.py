@@ -18,6 +18,9 @@ MAX_REPLY_TOKENS = 300
 # HOW MANY TOOLS the model may use before it must answer the client. Stops it going round in circles.
 MAX_STEPS = 5
 
+# HOW MANY TOOLS in a single reply. A confused model can ask for the same thing over and over in one go.
+MAX_CALLS_PER_REPLY = 3
+
 # WHERE THE BOOKING RULES LIVE. We start this clinic server with a separate practice diary.
 CLINIC_FOLDER = "clinic_server"        # Hollin Skin Clinic: made up, for the demo
 PRACTICE_PORT = 5051

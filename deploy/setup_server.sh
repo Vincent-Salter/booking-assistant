@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepares a fresh Ubuntu 24.04 server to run the demo. Run once, as root, after deploy.sh has copied the project to
+# Prepares a fresh Ubuntu 24.04 or Debian 12/13 server to run the demo. Run once, as root, after deploy.sh has copied the project to
 # /srv/booking-assistant (deploy.sh --setup does both). Running it again is safe: each step checks what is already done.
 #
 # Works on Hetzner's ARM servers (CAX) and x86 ones (CX, CPX): 4 CPUs and 8 GB of memory is the size this is tuned for.
@@ -7,13 +7,13 @@ set -euo pipefail
 
 DOMAIN="${DOMAIN:-pivix.app}"
 NODE_VERSION="v24.24.0"        # Node 24 LTS. The clinic server needs 24 or later, for its built-in SQLite
-LLAMA_TAG="b13435"             # one exact llama.cpp release, so a rebuild gives the same program
+LLAMA_TAG="b13368"             # one exact llama.cpp release, the same one serving/export_gguf.sh converts with
 APP=/srv/booking-assistant
 
 [ "$(id -u)" = 0 ] || { echo "Run this as root."; exit 1; }
 [ -f "$APP/web.py" ] || { echo "$APP/web.py is missing. Run deploy.sh first, which copies the project here."; exit 1; }
 . /etc/os-release
-[ "$ID" = ubuntu ] || echo "Warning: written for Ubuntu 24.04, this is $PRETTY_NAME."
+case "$ID" in ubuntu|debian) ;; *) echo "Warning: written for Ubuntu 24.04 or Debian 12/13, this is $PRETTY_NAME." ;; esac
 export DEBIAN_FRONTEND=noninteractive
 export NEEDRESTART_MODE=a        # restart updated services without asking
 step() { printf '\n==> %s\n' "$*"; }
