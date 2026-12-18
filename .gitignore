@@ -1,0 +1,13 @@
+.venv/
+models/
+adapter*/
+tune_data/
+practice-diary/
+test-diary/
+conversations/
+drafts/
+fused/
+*.gguf
+__pycache__/
+.DS_Store
+clinic_server/data/
