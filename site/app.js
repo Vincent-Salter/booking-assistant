@@ -320,6 +320,22 @@ function syncNav() {
   }
 }
 window.addEventListener("scroll", () => requestAnimationFrame(syncNav), { passive: true });
+
+// Phones: the links open from a menu button, and close again when one is chosen.
+const menuButton = $("nav-menu");
+function setMenu(open) {
+  nav.classList.toggle("is-open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+}
+menuButton.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+links.forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
+// "Live" shows only when the server says the real model is up, never for the stand-in.
+fetch("/api/health", { cache: "no-store" })
+  .then((r) => r.json())
+  .then((h) => { $("live").hidden = h.model_ok !== true; })
+  .catch(() => {});
 window.addEventListener("resize", () => movePill(activeLink));
 syncNav();
 
