@@ -1,7 +1,5 @@
 # Putting the demo on pivix.app
 
-> pivix.app now shows a different project, and this demo runs on a Mac. The steps below still work for any domain you own: put its name wherever they say pivix.app, and run the setup with `DOMAIN=your.domain`.
-
 One small Linux server runs everything:
 
     visitor ──HTTPS──> Caddy ──> web.py (the page and the chat) ──> llama-server (your tuned model, GGUF)
