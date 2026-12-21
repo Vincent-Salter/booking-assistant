@@ -1,6 +1,6 @@
 # Booking assistant on a self-hosted open-weight model
 
-**Live demo: [pivix.app](https://pivix.app)**
+**Runs on your own computer.** It was shown at pivix.app until December 2026; that address now hosts a different project. To try it, see [Run it on a Mac](#run-it-on-a-mac).
 
 A chat assistant that takes appointments for **Hollin Skin Clinic**, a clinic made up for this demo. It runs on
 **Qwen3-4B**, an open-weight model, served by llama.cpp on a small 4-vCPU server with no GPU. No model API is
